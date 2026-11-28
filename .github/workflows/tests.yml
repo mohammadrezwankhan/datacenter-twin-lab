@@ -31,6 +31,7 @@ jobs:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -40,6 +41,23 @@ jobs:
             pyproject.toml
             requirements-api.txt
             requirements-studies.txt
+
+      - name: Reject AI author, committer, and co-author attribution
+        if: github.event_name == 'pull_request' && matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          checker_path=.github/scripts/check_human_authorship.py
+          if git cat-file -e "${PR_BASE_SHA}:${checker_path}" 2>/dev/null; then
+            trusted_checker="$RUNNER_TEMP/check_human_authorship.py"
+            git show "${PR_BASE_SHA}:${checker_path}" > "$trusted_checker"
+            checker_path="$trusted_checker"
+          fi
+          python3 "$checker_path"
       - name: Check dependency locks before downloads
         run: python scripts/check_dependency_versions.py --lock-only api test-api studies
       - name: Standard-library core, without optional dependencies
