@@ -20,12 +20,6 @@ Investigate synthetic datacenter power interruptions with a Python continuity mo
 
 The companion's [lesson configuration](docs/lesson-config.json) and [schema](docs/lesson-config.schema.json) describe that separate dashboard; they are not the source of the 24-lesson course catalog.
 
-## Previous animations
-
-[Open the previous-animation gallery](https://mohammadrezwankhan.github.io/datacenter-twin-lab/animations/) · [Local gallery](docs/animations/index.html)
-
-Earlier animated artwork, waveform demos, and original interactive experiences are linked alongside the current animations.
-
 ## Begin with the canonical battery question
 
 1. [Open the guided experiment](https://khanlab.co.technology/), then predict how long 100 kWh will supply a fixed 1,000 kW IT load after an outage.
@@ -43,22 +37,9 @@ The figures are deterministic results of declared synthetic inputs, **not** faci
 
 Conceptual supply topology; no source-specific reliability calculation.
 
-Motion is optional; the vector topology remains readable with reduced motion enabled.
-
 </details>
 
 <!-- source-mapped-visuals:end -->
-
-## Optional offline companion: four-module learning path
-
-| Module | Investigation | Approximate time |
-|---|---|---:|
-| 1. Build an electrical load ledger | Distinguish IT power from facility overhead and from stored energy. | 12 min |
-| 2. Scale the population while holding efficiency | Identify which outputs scale with server count and which are ratios. | 15 min |
-| 3. Stress an ambient and efficiency assumption | Quantify a cooling-power sensitivity without inventing a reliability result. | 15 min |
-| 4. Connect the screen to continuity evidence | Prepare a bounded infrastructure comparison and choose the native follow-up study. | 18 min |
-
-**Who this is for:** Datacenter engineers, infrastructure students, and researchers examining electrical continuity assumptions.
 
 ### Continue into the implementation
 
@@ -232,7 +213,6 @@ Local and CI checks cover the core/API suite, frontend format/type/build, instal
 
 The public source tree excludes private manuals, planning references, and private repository history. Do not add private manuals, extracted private text, credentials, customer traces, or licensed standards text.
 
-Original code and synthetic fixtures use [Apache-2.0](LICENSE). See [NOTICE](NOTICE), [synthetic provenance](data/provenance/manifest.json), and [browser runtime licenses](docs/third-party/README.md). [SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) identifies the original v0.2.0a0 snapshot, not later versions. [Citation metadata](CITATION.cff) accompanies the project; cite the exact release or commit used.
 
 Earlier alpha and candidate assets remain historical and unchanged. Version 2.0.0 is the owner-selected product milestone; planning schema 1, electrical schema 2 and historical releases are preserved. Independent external reproduction remains outstanding; no facility validation, award or outside endorsement is claimed.
 
