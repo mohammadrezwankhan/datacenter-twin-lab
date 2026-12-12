@@ -30,7 +30,9 @@ import {
 } from './seo-discovery';
 
 const repository = 'https://github.com/mohammadrezwankhan/datacenter-twin-lab';
-const title = 'Datacenter Power Systems: Free Interactive Course | Datacenter Twin Lab';
+const title = 'KhanLab | Datacenter Twin Lab — Free Power Continuity Course';
+const homepageMetaDescription =
+  'KhanLab — Datacenter Twin Lab: 24 free lessons in datacenter power continuity and infrastructure engineering. Synthetic educational simulations, no sign-in.';
 const description = `Learn datacenter continuity and Infrastructure Engineering with ${String(courseTotal)} free browser lessons, EMT and power-dynamics studies. Inspect assumptions, run educational screens and reproduce the evidence.`;
 const catalogDescription = `Browse all ${String(courseTotal)} free datacenter power lessons with worked assumptions, examples and source records. Search by topic, choose a learning path, and continue into EMT and power-dynamics studies.`;
 const courseName = 'Power Systems for Datacenter Engineers';
@@ -219,12 +221,40 @@ Read the <a href="${source}NOTICE">source notices</a> and <a href="${root}about/
           inLanguage: 'en',
         },
       ];
+      const homepageJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'KhanLab',
+        alternateName: 'Datacenter Twin Lab',
+        url: 'https://khanlab.co.technology/',
+        description:
+          'KhanLab is the Datacenter Twin Lab: 24 free interactive lessons in datacenter power continuity and infrastructure engineering. Synthetic, educational simulations — not facility certification or live equipment control.',
+        author: {
+          '@type': 'Person',
+          name: 'Mohammad Rezwan Khan',
+          url: 'https://mrkhan.co.technology/',
+        },
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        sameAs: [
+          'https://github.com/mohammadrezwankhan/datacenter-twin-lab',
+          'https://mrkhan.co.technology/',
+        ],
+      };
       const landingPage = removeSearchMetadata(html)
         .replace(
           '<!-- PUBLIC_COURSE_LINKS -->',
           `<a href="./learn/">Read all ${String(courseTotal)} course lessons</a> · <a href="./studies/emt/">Explore the EMT study</a> · <a href="./studies/power-dynamics/">Power dynamics studies</a> · <a href="./evidence/">Reference results and source records</a> · <a href="./about/">About the author and evidence</a> ·`,
         )
-        .replace('</head>', `${metadata(title, description, '', schema)}</head>`);
+        .replace(
+          '</head>',
+          `${metadata(title, homepageMetaDescription, '', schema)}<script type="application/ld+json">${json(homepageJsonLd)}</script></head>`,
+        );
       return landingPage;
     },
     async generateBundle() {
@@ -613,9 +643,12 @@ python scripts/build_evidence.py --verify outputs/reproduction-${ENGINE_VERSION}
         'studies/emt/',
         'studies/power-dynamics/',
       ];
+      const homepageLastmod = '2026-12-13';
+      const defaultSitemapLastmod =
+        sourceDate && sourceDate <= '2026-11-28' ? sourceDate : '2026-11-28';
       emit(
         'sitemap.xml',
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `<url><loc>${escape(url(path))}</loc>${sourceDate ? `<lastmod>${sourceDate}</lastmod>` : ''}</url>`).join('')}</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `<url><loc>${escape(url(path))}</loc><lastmod>${path === '' ? homepageLastmod : defaultSitemapLastmod}</lastmod></url>`).join('')}</urlset>\n`,
       );
       emit(
         'robots.txt',
