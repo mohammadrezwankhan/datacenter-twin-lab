@@ -2,7 +2,7 @@ annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
 click==8.5.1
-fastapi==0.165.0
+fastapi==0.165.2
 h11==0.16.0
 httpcore2==2.16.2 ; sys_platform != 'emscripten'
 httpx2==2.16.2
