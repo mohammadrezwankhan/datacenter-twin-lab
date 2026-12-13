@@ -149,7 +149,7 @@ test('search pages sitemap, canonical URLs and social metadata agree', async ({
   const fullTextBody = await fullText.text();
   expect(Buffer.byteLength(fullTextBody, 'utf8')).toBeLessThanOrEqual(60 * 1024);
   expect(fullTextBody.match(/^## /gm)).toHaveLength(30);
-  expect(fullTextBody).toContain('## Datacenter Power Systems: Free Interactive Course');
+  expect(fullTextBody).toContain('## KhanLab | Datacenter Twin Lab — Free Power Continuity Course');
   expect(fullTextBody).toContain('## Power Systems for Datacenter Engineers');
   expect(fullTextBody).toContain('## DC-link EMT Study: Voltage Sag and Recovery');
   expect(fullTextBody).toContain('## Power Dynamics Studies: Converter Response and Grid Modes');

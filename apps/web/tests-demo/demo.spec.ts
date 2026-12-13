@@ -172,7 +172,10 @@ test('a visitor without JavaScript can read the example and find the Python rout
     const page = await context.newPage();
     await page.goto(requiredPresent(baseURL, 'baseURL'));
     await expect(
-      page.getByRole('heading', { name: 'Datacenter Twin Lab', exact: true }),
+      page.getByRole('heading', {
+        name: 'KhanLab — Datacenter Twin Lab: Free Interactive Course in Power Continuity',
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(page.getByText('JavaScript is disabled.', { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Python quickstart' })).toHaveAttribute(
