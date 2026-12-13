@@ -191,8 +191,8 @@ test('search pages sitemap, canonical URLs and social metadata agree', async ({
     titles.add(await page.title());
     const linkedData = jsonObject(
       requiredPresent(
-        await page.locator('script[type="application/ld+json"]').textContent(),
-        '(await page.locator(\'script[type="application/ld+json"]\').textContent())',
+        await page.locator('script[type="application/ld+json"]').first().textContent(),
+        '(await page.locator(\'script[type="application/ld+json"]\').first().textContent())',
       ),
     );
     expect(linkedData['@context']).toBe('https://schema.org');
