@@ -8,7 +8,7 @@ httpcore2==2.16.2 ; sys_platform != 'emscripten'
 httpx2==2.16.2
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
 idna==3.20
-opentelemetry-api==1.45.2
+opentelemetry-api==1.46.1
 pydantic==2.14.4
 pydantic-core==2.50.5
 starlette==1.10.0
