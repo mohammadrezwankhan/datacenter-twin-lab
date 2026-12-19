@@ -11,12 +11,12 @@
       "source_manifest": "parser-backports/source-manifest.json",
       "wcmatch_metadata_patch": {
         "path": "parser-backports/wcmatch-11.2-compat.patch",
-        "sha256": "55efffbffbf191b190c84c0aa047970ce731d9ce732174e4c70a2c1e1466d9a2",
+        "sha256": "3285128c191796fe902caaa115d72f4be9376f846f1979447024692a91d9437a",
         "production_files": [
           {
             "path": "cli/setup.py",
             "before_sha256": "8ecb1591b09bd67afac372ae34b16ebd928e42246b965d0ab59200f6b9640090",
-            "after_sha256": "9b851042e2b7aa9348a858b3ca95a5bf28904e98654a8232cabc53a3fa72b791"
+            "after_sha256": "f01bb5ed9f1fc1aaeb63bf7b2259ee0e442b16f750815380a135d4e08e06a813"
           }
         ],
         "reason": "Reviewed custom wheel metadata pins patched wcmatch 11.2; retains pip check and native CLI qualification."
@@ -894,6 +894,6 @@
     "parser-backports/source-manifest.json": "d936e7a4869809d274c3be3a49ce400b35f6ddb1cf83699f57d3aee7e683e006",
     "run.py": "76492e77a371dff0f4c03225f83fdbefc8437533b79d3293f31e46391e4e2668",
     "scanner_contracts.py": "b0c52daeb3f776b79bad4ae95b3c0550d282b16d9014c0293e0a774e8c9bf428",
-    "parser-backports/wcmatch-11.2-compat.patch": "55efffbffbf191b190c84c0aa047970ce731d9ce732174e4c70a2c1e1466d9a2"
+    "parser-backports/wcmatch-11.2-compat.patch": "3285128c191796fe902caaa115d72f4be9376f846f1979447024692a91d9437a"
   }
 }
