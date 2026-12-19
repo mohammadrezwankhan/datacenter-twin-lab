@@ -250,7 +250,7 @@ installed: [
   "uuseg.18.0.0"
   "uutf.1.0.4"
   "visitors.dev"
-  "x509.1.2.0"
+  "x509.1.2.1"
   "xmlm.1.4.0"
   "yaml.3.2.0"
   "yojson.2.2.2"
@@ -8257,7 +8257,7 @@ that knows how to traverse and transform a data structure."""
 }
 package "x509" {
   opam-version: "2.0"
-  version: "1.2.0"
+  version: "1.2.1"
   synopsis: "Public Key Infrastructure (RFC 5280, PKCS) purely in OCaml"
   description: """\
 X.509 is a public key infrastructure used mostly on the Internet.  It consists
@@ -8279,7 +8279,7 @@ namely PKCS 1, PKCS 5, PKCS 7, PKCS 8, PKCS 9, PKCS 10, and PKCS 12."""
   depends: [
     "ocaml" {>= "4.13.0"}
     "dune" {>= "2.0"}
-    "asn1-combinators" {>= "0.3.1"}
+    "asn1-combinators" {>= "0.4.0"}
     "ptime"
     "base64" {>= "3.3.0"}
     "mirage-crypto" {>= "1.0.0"}
@@ -8307,13 +8307,13 @@ namely PKCS 1, PKCS 5, PKCS 7, PKCS 8, PKCS 9, PKCS 10, and PKCS 12."""
   dev-repo: "git+https://github.com/mirleft/ocaml-x509.git"
   url {
     src:
-      "https://github.com/mirleft/ocaml-x509/releases/download/v1.2.0/x509-1.2.0.tbz"
+      "https://github.com/mirleft/ocaml-x509/releases/download/v1.2.1/x509-1.2.1.tbz"
     checksum: [
-      "sha256=483f529096a1fcedc3f9827b826819d6a294f97aba08f903eb6bf89fb0f61674"
-      "sha512=64fc696920d08bf05d445871354eed1465173fdc94b6eab2f069ff126fe1218dc5aa660b560a7bd47956ae6a03b68ccfe765f80777cdc9482f0efe25336fa2b4"
+      "sha256=645592f9ab044cda5b562d103b9b0f886bc7b536b3da4b38d3f41d8e13543cc1"
+      "sha512=d1463fa11aebde0957cf282e9c71f29ec110e114d53827e0352ba9526b2e884e30c714c72e30de65707c1bc92ae329a4301c8763cff49a6f880e5702177cdc1a"
     ]
   }
-  x-commit-hash: "6157b3c68ece98b1701cba683a973bb140ca9a67"
+  x-commit-hash: "768075d9c12791395eb5b0a4722816115a9b34aa"
   x-maintenance-intent: ["(latest)"]
 }
 package "xmlm" {
