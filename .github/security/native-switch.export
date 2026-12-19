@@ -81,7 +81,7 @@ installed: [
   "ambient-context.0.2"
   "ambient-context-lwt.0.2"
   "angstrom.0.16.1"
-  "asn1-combinators.0.3.3"
+  "asn1-combinators.0.4.0"
   "astring.0.8.5"
   "atd.2.16.0"
   "atdgen.2.16.0"
@@ -250,7 +250,7 @@ installed: [
   "uuseg.18.0.0"
   "uutf.1.0.4"
   "visitors.dev"
-  "x509.1.2.0"
+  "x509.1.2.1"
   "xmlm.1.4.0"
   "yaml.3.2.0"
   "yojson.2.2.2"
@@ -592,7 +592,7 @@ default and support unbounded lookahead."""
 }
 package "asn1-combinators" {
   opam-version: "2.0"
-  version: "0.3.3"
+  version: "0.4.0"
   synopsis: "Embed typed ASN.1 grammars in OCaml"
   description: """\
 asn1-combinators is a library for expressing ASN.1 in OCaml. Skip the notation
@@ -601,7 +601,7 @@ abstract syntax representations can be used for parsing, serialization, or
 random testing.
 
 The only ASN.1 encodings currently supported are BER and DER."""
-  maintainer: "David Kaloper Meršinjak <dk505@cam.ac.uk>"
+  maintainer: "Hannes Mehnert <hannes@mehnert.org>"
   authors: "David Kaloper Meršinjak"
   license: "ISC"
   homepage: "https://github.com/mirleft/ocaml-asn1-combinators"
@@ -609,7 +609,7 @@ The only ASN.1 encodings currently supported are BER and DER."""
   bug-reports: "https://github.com/mirleft/ocaml-asn1-combinators/issues"
   depends: [
     "ocaml" {>= "4.13.0"}
-    "dune" {>= "1.2.0"}
+    "dune" {>= "2.3.0"}
     "ptime" {>= "0.8.6"}
     "alcotest" {with-test & >= "0.8.1"}
     "ohex" {with-test & >= "0.2.0"}
@@ -622,13 +622,13 @@ The only ASN.1 encodings currently supported are BER and DER."""
   dev-repo: "git+https://github.com/mirleft/ocaml-asn1-combinators.git"
   url {
     src:
-      "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v0.3.3/asn1-combinators-0.3.3.tbz"
+      "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v0.4.0/asn1-combinators-0.4.0.tbz"
     checksum: [
-      "sha256=f4d159a8bda7c3b186a4801448e879cced136799c68aec51fb373ce4e1284b11"
-      "sha512=100187838327a1e878e4fc380437f3c5c2801ca290ba3de68e3355b097eb053f1b31ed8b124ddc78671b59dfe5724ab824f9b99a97cf8833f1e419ed29703cbf"
+      "sha256=bf9caa01c30312a4009caa3e654e016be7c99fc2fefcd4d4b72fb32c102a05b6"
+      "sha512=69cd207191edcf243ee7fa2c7d532d92e656734a76235ac78520e6919e45b7848788b371fd77328593d04994309857b0f5cf83bbb44c1668a2acefe102c764c8"
     ]
   }
-  x-commit-hash: "2dc40ec4db5bad9fc0e4a45331c88a0b43d16131"
+  x-commit-hash: "86ca3295299e130f345643cea2dd8e97c96fe44e"
   x-maintenance-intent: ["(latest)"]
 }
 package "astring" {
@@ -8257,7 +8257,7 @@ that knows how to traverse and transform a data structure."""
 }
 package "x509" {
   opam-version: "2.0"
-  version: "1.2.0"
+  version: "1.2.1"
   synopsis: "Public Key Infrastructure (RFC 5280, PKCS) purely in OCaml"
   description: """\
 X.509 is a public key infrastructure used mostly on the Internet.  It consists
@@ -8279,7 +8279,7 @@ namely PKCS 1, PKCS 5, PKCS 7, PKCS 8, PKCS 9, PKCS 10, and PKCS 12."""
   depends: [
     "ocaml" {>= "4.13.0"}
     "dune" {>= "2.0"}
-    "asn1-combinators" {>= "0.3.1"}
+    "asn1-combinators" {>= "0.4.0"}
     "ptime"
     "base64" {>= "3.3.0"}
     "mirage-crypto" {>= "1.0.0"}
@@ -8307,13 +8307,13 @@ namely PKCS 1, PKCS 5, PKCS 7, PKCS 8, PKCS 9, PKCS 10, and PKCS 12."""
   dev-repo: "git+https://github.com/mirleft/ocaml-x509.git"
   url {
     src:
-      "https://github.com/mirleft/ocaml-x509/releases/download/v1.2.0/x509-1.2.0.tbz"
+      "https://github.com/mirleft/ocaml-x509/releases/download/v1.2.1/x509-1.2.1.tbz"
     checksum: [
-      "sha256=483f529096a1fcedc3f9827b826819d6a294f97aba08f903eb6bf89fb0f61674"
-      "sha512=64fc696920d08bf05d445871354eed1465173fdc94b6eab2f069ff126fe1218dc5aa660b560a7bd47956ae6a03b68ccfe765f80777cdc9482f0efe25336fa2b4"
+      "sha256=645592f9ab044cda5b562d103b9b0f886bc7b536b3da4b38d3f41d8e13543cc1"
+      "sha512=d1463fa11aebde0957cf282e9c71f29ec110e114d53827e0352ba9526b2e884e30c714c72e30de65707c1bc92ae329a4301c8763cff49a6f880e5702177cdc1a"
     ]
   }
-  x-commit-hash: "6157b3c68ece98b1701cba683a973bb140ca9a67"
+  x-commit-hash: "768075d9c12791395eb5b0a4722816115a9b34aa"
   x-maintenance-intent: ["(latest)"]
 }
 package "xmlm" {

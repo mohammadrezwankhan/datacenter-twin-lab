@@ -29,7 +29,7 @@
     "distribution": "ubuntu",
     "version": "24.04"
   },
-  "native_switch_sha256": "e533b4d2d0e0b30e4bb3922190c121d38bfae9729c4171b2aac4004acd086c59",
+  "native_switch_sha256": "105aa38d95ca93c3e4a6ea447ccd0643e035247c3f296913fe548df969ecf713",
   "installed_packages": {
     "ANSITerminal": "0.8.5",
     "alcotest": "1.9.1",
@@ -38,7 +38,7 @@
     "ambient-context": "0.2",
     "ambient-context-lwt": "0.2",
     "angstrom": "0.16.1",
-    "asn1-combinators": "0.3.3",
+    "asn1-combinators": "0.4.0",
     "astring": "0.8.5",
     "atd": "2.16.0",
     "atdgen": "2.16.0",
@@ -207,7 +207,7 @@
     "uuseg": "18.0.0",
     "uutf": "1.0.4",
     "visitors": "dev",
-    "x509": "1.2.0",
+    "x509": "1.2.1",
     "xmlm": "1.4.0",
     "yaml": "3.2.0",
     "yojson": "2.2.2",
