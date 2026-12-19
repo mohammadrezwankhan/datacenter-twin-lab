@@ -60,7 +60,7 @@ class SourceIntegrityTests(unittest.TestCase):
         blob = (native_scanner.HERE / patch["path"]).read_bytes()
         native_scanner.verify_blob(blob, patch["sha256"])
         self.assertIn(b'-    "wcmatch~=8.3",', blob)
-        self.assertIn(b'+    "wcmatch==11.2",', blob)
+        self.assertIn(b'+    "wcmatch==13.0",', blob)
 
     def test_source_root_is_removed_without_losing_files(self) -> None:
         """A Git source archive installs its contents at the requested root."""
