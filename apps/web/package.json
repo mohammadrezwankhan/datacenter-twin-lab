@@ -30,6 +30,6 @@
     "prettier": "3.10.2",
     "pyodide": "314.0.8",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.2"
   }
 }
