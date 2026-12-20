@@ -1,7 +1,7 @@
 language: python
 dist: jammy
 python:
-  - "3.11"
+  - "3.12"
 
 cache: pip
 
