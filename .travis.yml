@@ -1,0 +1,18 @@
+language: python
+dist: jammy
+python:
+  - "3.12"
+
+cache: pip
+
+install:
+  - python -m pip install --upgrade pip
+  - python scripts/check_dependency_versions.py --lock-only api test-api studies
+  - python -m pip install -r requirements-api.txt ".[api,test-api]"
+  - python -m pip check
+  - python scripts/check_dependency_versions.py api test-api
+
+script:
+  - python -m unittest discover -s tests -v
+  - python -m datacenter_twin compare data/scenarios/baseline-1mw.json data/scenarios/alternative-pue-115.json --output outputs/comparison.json
+  - python -m pip wheel . --no-deps --wheel-dir dist
