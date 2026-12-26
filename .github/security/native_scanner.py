@@ -399,7 +399,8 @@ def load_audit_exceptions(
                 ) from error
             if current_date > expires_on:
                 raise RuntimeError(
-                    f"VEX audit exception for {validated['id']} expired on {validated['expires_on']}"
+                    f"VEX audit exception for {validated['id']} "
+                    f"expired on {validated['expires_on']}"
                 )
             if (
                 not isinstance(asset_audit, dict)
