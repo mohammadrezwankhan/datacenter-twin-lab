@@ -14,5 +14,6 @@ install:
 
 script:
   - python -m unittest discover -s tests -v
+  - PYTHONPATH=.github/security python -m unittest discover -s .github/security -v
   - python -m datacenter_twin compare data/scenarios/baseline-1mw.json data/scenarios/alternative-pue-115.json --output outputs/comparison.json
   - python -m pip wheel . --no-deps --wheel-dir dist
