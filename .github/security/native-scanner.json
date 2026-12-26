@@ -12,7 +12,7 @@
     "distribution": "ubuntu",
     "version": "24.04"
   },
-  "native_switch_sha256": "105aa38d95ca93c3e4a6ea447ccd0643e035247c3f296913fe548df969ecf713",
+  "native_switch_sha256": "1fd99fd074150dd00a33aaeb0900d5931e0fcbe5291ef59ec5d2c1e008d4a724",
   "installed_packages": {
     "ANSITerminal": "0.8.5",
     "alcotest": "1.9.1",

@@ -3407,7 +3407,7 @@ package "fix" {
   dev-repo: "git+https://gitlab.inria.fr/fpottier/fix.git"
   url {
     src:
-      "https://gitlab.inria.fr/fpottier/fix/-/archive/20250919/archive.tar.gz"
+      "https://opam.ocaml.org/cache/md5/af/af7099d1cf24654bd379953b8e3d063f"
     checksum: [
       "md5=af7099d1cf24654bd379953b8e3d063f"
       "sha512=147bde60a96191f5f0090842df37a12509d78cf6e9dda482fbd000f61215c3d12115854fc331ae39009f26948d6d527187adade160e7ab27a6c4f0d8b324490a"
@@ -4654,7 +4654,7 @@ package "menhir" {
   dev-repo: "git+https://gitlab.inria.fr/fpottier/menhir.git"
   url {
     src:
-      "https://gitlab.inria.fr/fpottier/menhir/-/archive/20230608/archive.tar.gz"
+      "https://opam.ocaml.org/cache/md5/8f/8ff26b1e3685c472b7b3aba2fe938a43"
     checksum: [
       "md5=8ff26b1e3685c472b7b3aba2fe938a43"
       "sha512=334b9dcb1283a28b8547082a89536b1d439ff588290b8eaecdf4802c5f74dbc8d16ad6fc6c0820036183518d83e2cc273a75787a8b41137424c8e7ee82e2b50a"
@@ -4684,7 +4684,7 @@ package "menhirLib" {
   dev-repo: "git+https://gitlab.inria.fr/fpottier/menhir.git"
   url {
     src:
-      "https://gitlab.inria.fr/fpottier/menhir/-/archive/20230608/archive.tar.gz"
+      "https://opam.ocaml.org/cache/md5/8f/8ff26b1e3685c472b7b3aba2fe938a43"
     checksum: [
       "md5=8ff26b1e3685c472b7b3aba2fe938a43"
       "sha512=334b9dcb1283a28b8547082a89536b1d439ff588290b8eaecdf4802c5f74dbc8d16ad6fc6c0820036183518d83e2cc273a75787a8b41137424c8e7ee82e2b50a"
@@ -4714,7 +4714,7 @@ package "menhirSdk" {
   dev-repo: "git+https://gitlab.inria.fr/fpottier/menhir.git"
   url {
     src:
-      "https://gitlab.inria.fr/fpottier/menhir/-/archive/20230608/archive.tar.gz"
+      "https://opam.ocaml.org/cache/md5/8f/8ff26b1e3685c472b7b3aba2fe938a43"
     checksum: [
       "md5=8ff26b1e3685c472b7b3aba2fe938a43"
       "sha512=334b9dcb1283a28b8547082a89536b1d439ff588290b8eaecdf4802c5f74dbc8d16ad6fc6c0820036183518d83e2cc273a75787a8b41137424c8e7ee82e2b50a"
