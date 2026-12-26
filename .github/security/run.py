@@ -110,16 +110,28 @@ class Gate:
         """Record the exact input bytes before a scanner or language quality run."""
         self.coverage["source_sha256"] = source_snapshot()
 
-    def verify_sources(self) -> None:
-        """Reject results when source files are added, removed or changed during a run."""
+    def verify_sources(
+        self, allowed_generated: frozenset[str] = frozenset()
+    ) -> None:
+        """Fail on source mutation; record explicitly permitted generated-output rebuilds.
+
+        Allowed files must be chosen by the gate, never by the scanned code or
+        arbitrary configuration. Preserve both initial and final hashes in evidence.
+        """
         before = self.coverage["source_sha256"]
         after = source_snapshot()
         changed = sorted(
             name for name in before.keys() | after.keys()
             if before.get(name) != after.get(name)
         )
-        self.coverage["source_changed_during_scan"] = changed
-        if changed:
+        regenerated = sorted(set(changed).intersection(allowed_generated))
+        self.coverage["generated_outputs_changed_during_validation"] = {
+            name: {"before_sha256": before.get(name), "after_sha256": after.get(name)}
+            for name in regenerated
+        }
+        unexpected = sorted(set(changed).difference(allowed_generated))
+        self.coverage["source_changed_during_scan"] = unexpected
+        if unexpected:
             raise RuntimeError("Source changed during validation; rerun the exact candidate")
 
     def run(
@@ -282,7 +294,7 @@ class Gate:
                 "--jobs",
                 "1",
                 "--max-memory",
-                "4096",
+                "6144",
                 "--timeout",
                 "180",
                 "--max-target-bytes",
@@ -346,7 +358,10 @@ class Gate:
             native_report = json.loads(
                 (self.out / "native-scanner/native-dependencies.json").read_text()
             )
-            native_counts = inspect_audit_report(native_report, audit_queries(load_manifest()))
+            native_manifest = load_manifest()
+            native_counts = inspect_audit_report(
+                native_report, audit_queries(native_manifest), manifest=native_manifest
+            )
             self.coverage["native_scanner_analysis"] = native_counts
             native_code = 1 if native_counts["blocking_findings"] else 0
             self.checks.append(
