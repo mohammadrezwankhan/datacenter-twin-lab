@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from email.message import Message
 from fractions import Fraction
 from io import BytesIO
-from typing import SupportsIndex, override
+from typing import SupportsIndex, TypeAlias, override
 from unittest.mock import patch
 from urllib import request
 from urllib.error import URLError
@@ -17,7 +17,7 @@ from urllib.response import addinfourl
 from scripts import audit_public_site as auditor
 
 BASE = "https://example.invalid/"
-type TransportReply = tuple[int, str | None, BytesIO]
+TransportReply: TypeAlias = tuple[int, str | None, BytesIO]
 
 
 class SimulatedResponse(addinfourl):
