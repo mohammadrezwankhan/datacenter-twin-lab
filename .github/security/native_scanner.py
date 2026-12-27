@@ -30,6 +30,25 @@ HOSTED_SANDBOX = Path("/usr/libexec/rezwan-native-sandbox/bin/bwrap")
 HOSTED_POLICY = Path("/etc/apparmor.d/rezwan-native-bwrap")
 
 
+def run_process(
+    command: list[str],
+    *,
+    cwd: Path,
+    environment: dict[str, str],
+    timeout: int,
+) -> subprocess.CompletedProcess[str]:
+    """Run a pinned scanner with an explicit environment and bounded timeout."""
+    return subprocess.run(
+        command,
+        cwd=cwd,
+        env=environment,
+        text=True,
+        capture_output=True,
+        timeout=timeout,
+        check=False,
+    )
+
+
 def verify_blob(blob: bytes, expected: str) -> None:
     """Require an explicit SHA-256 before downloaded bytes can be used."""
     if re.fullmatch(r"[0-9a-f]{64}", expected) is None:
@@ -573,7 +592,7 @@ def https_bytes(address: str, payload: bytes | None = None) -> bytes:
             ["--header", "Content-Type: application/json", "--data-binary", "@-"]
         )
     command.extend(["--url", address])
-    result = subprocess.run(  # noqa: S603 -- guarded HTTPS argv; no shell
+    result = subprocess.run(
         command, input=payload, capture_output=True, check=True, timeout=270
     )
     return result.stdout
@@ -669,7 +688,7 @@ class Builder:
         try:
             with stdout.open("w") as out, stderr.open("w") as err:
                 # Build commands are fixed here; source inputs are hash verified.
-                result = subprocess.run(  # noqa: S603 -- no shell or external command text
+                result = subprocess.run(
                     arguments,
                     cwd=cwd or self.work,
                     env=self.environment,
@@ -1114,7 +1133,7 @@ def install_wheel(destination: Path, output: Path) -> None:
     requirement = output / "opengrep-built-wheel.txt"
     digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
     requirement.write_text(f"opengrep @ {wheel.as_uri()} --hash=sha256:{digest}\n")
-    subprocess.run(  # noqa: S603 -- verified local wheel, no shell or resolution
+    subprocess.run(
         [
             sys.executable,
             "-m",

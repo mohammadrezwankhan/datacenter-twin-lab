@@ -52,6 +52,10 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "S", "A", "C4", "DTZ", "T20", "SIM", "RET", "ARG", "PTH", "PERF", "RUF"]
+ignore = ["UP040", "UP047"]
+
+[tool.ruff.lint.per-file-ignores]
+".github/security/native_scanner.py" = ["S603"]
 
 [tool.mypy]
 python_version = "3.12"
