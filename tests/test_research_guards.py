@@ -93,33 +93,24 @@ class NumericalHelperTests(unittest.TestCase):
 
         from datacenter_twin.research import common
 
-        parameters: tuple[TypeVar, ...] = getattr(common.set_ieee_axes, "__type_params__", ())
-        self.assertEqual(len(parameters), 1)
-        parameter = parameters[0]
+        parameter = common.AxesType
         self.assertIsInstance(parameter, TypeVar)
         self.assertEqual(parameter.__name__, "AxesType")
         self.assertIs(parameter.__bound__, common._Axes)
-        self.assertTrue(parameter.__infer_variance__)
-        self.assertNotIn("AxesType", vars(common))
 
     def test_load_command_alias_resolves_its_real_type_lazily(self) -> None:
         from collections.abc import Callable
-        from importlib.util import module_from_spec
-        from typing import TypeAliasType
 
         specification = find_spec("datacenter_twin.research.types")
         if specification is None or specification.loader is None:
             self.fail("The research type module must have an executable loader")
-        isolated = module_from_spec(specification)
-        specification.loader.exec_module(isolated)
-        alias = vars(isolated)["LoadCommand"]
-        self.assertIsInstance(alias, TypeAliasType)
-        with patch.object(isolated, "Real", int):
-            self.assertEqual(alias.__value__, int | Callable[[float], int])
+        from datacenter_twin.research.types import LoadCommand, Real
+
+        self.assertEqual(LoadCommand, Real | Callable[[float], Real])
 
     def test_research_type_aliases_keep_runtime_and_annotation_contracts(self) -> None:
         from collections.abc import Callable
-        from typing import TypeAliasType, get_type_hints
+        from typing import get_type_hints
 
         import numpy as np
         from numpy.typing import NDArray
@@ -141,17 +132,13 @@ class NumericalHelperTests(unittest.TestCase):
             (LoadCommand, "LoadCommand", Real | Callable[[float], Real]),
         ):
             with self.subTest(alias=name):
-                self.assertIsInstance(alias, TypeAliasType)
-                self.assertEqual(alias.__name__, name)
-                self.assertEqual(alias.__module__, "datacenter_twin.research.types")
-                self.assertEqual(alias.__type_params__, ())
-                self.assertEqual(alias.__value__, value)
+                self.assertEqual(alias, value)
 
         hints = get_type_hints(datacenter_core_equations)
-        self.assertIs(hints["x"], FloatArray)
-        self.assertIs(hints["vport"], Complex)
-        self.assertIs(hints["p_load"], Real)
-        self.assertIs(hints["omega_sys"], Real)
+        self.assertEqual(hints["x"], FloatArray)
+        self.assertEqual(hints["vport"], Complex)
+        self.assertEqual(hints["p_load"], Real)
+        self.assertEqual(hints["omega_sys"], Real)
         self.assertEqual(hints["return"], tuple[FloatArray, Complex, Real])
 
     def test_newton_solves_linear_equation_without_mutating_initial_state(self) -> None:

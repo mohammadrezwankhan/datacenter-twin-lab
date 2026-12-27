@@ -21,7 +21,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from http.client import HTTPMessage, HTTPResponse
 from pathlib import Path, PurePosixPath
-from typing import IO, override
+from typing import IO, TypeAlias, override
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -47,9 +47,9 @@ MAX_REDIRECTS = 10
 MAX_NUMERIC_TEXT = 512
 MAX_NUMERIC_EXPONENT = 512
 
-type FetchResult = tuple[int, str, bytes, str]
-type ProbeResult = tuple[int, str]
-type AuditResponse = HTTPResponse | addinfourl
+FetchResult: TypeAlias = tuple[int, str, bytes, str]
+ProbeResult: TypeAlias = tuple[int, str]
+AuditResponse: TypeAlias = HTTPResponse | addinfourl
 
 
 def _record(value: object, label: str) -> dict[str, object]:

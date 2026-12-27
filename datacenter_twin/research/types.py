@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import NotRequired, TypedDict
+from typing import NotRequired, TypeAlias, TypedDict
 
 import numpy as np
 from numpy.typing import NDArray
 from scipy.optimize import OptimizeResult
 
-type FloatArray = NDArray[np.float64]
-type ComplexArray = NDArray[np.complex128]
-type Real = float | np.float64
-type Complex = complex | np.complex128
-type LoadCommand = Real | Callable[[float], Real]
+FloatArray: TypeAlias = NDArray[np.float64]
+ComplexArray: TypeAlias = NDArray[np.complex128]
+Real: TypeAlias = float | np.float64
+Complex: TypeAlias = complex | np.complex128
+LoadCommand: TypeAlias = Real | Callable[[float], Real]
 
 
 class DCReferences(TypedDict):
