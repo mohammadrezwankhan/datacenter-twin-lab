@@ -15,7 +15,7 @@ typing-extensions~=4.2
 urllib3~=2.8
 # Security exception to upstream ~=8.3: CVE-2026-132276 & CVE-2026-141598.
 # Python scanner usage and authored-file matching must pass the existing CI tests.
-wcmatch==13.0
+wcmatch==13.0.2
 # Existing scanners and pinned source-build tooling.
 zizmor==1.33.1
 pip-audit==2.10.1
