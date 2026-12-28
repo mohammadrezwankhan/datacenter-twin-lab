@@ -37,7 +37,7 @@ datacenter_twin = ["resources/*.json", "web/*", "web/assets/*", "web/data/eviden
 
 [dependency-groups]
 dev = [
-  "ruff==0.17.7",
+  "ruff==0.17.8",
   "mypy==2.5.0",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
