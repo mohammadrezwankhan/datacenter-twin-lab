@@ -11,7 +11,7 @@ idna==3.22
 opentelemetry-api==1.46.1
 pydantic==2.14.4
 pydantic-core==2.50.5
-starlette==1.10.0
+starlette==1.11.2
 truststore==0.10.5 ; sys_platform != 'emscripten'
 typing-extensions==4.16.0
 typing-inspection==0.4.5
