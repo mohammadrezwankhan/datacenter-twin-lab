@@ -695,7 +695,9 @@ python scripts/build_evidence.py --verify outputs/reproduction-${ENGINE_VERSION}
           const path = fileName === 'index.html' ? '' : fileName.replace(/index\.html$/, '');
           let body = html;
           // shortcut: summarize the expanded index and infrastructure notes to retain every page within 60 KiB; revisit if the course grows.
-          if (path === 'learn/' || path.startsWith('learn/infrastructure/')) {
+          if (path === '') {
+            body = html.replace(/<section class="catalogue">[\s\S]*?<\/section>/i, '');
+          } else if (path === 'learn/' || path.startsWith('learn/infrastructure/')) {
             const lead = html.match(/<p class="lead">[\s\S]*?<\/p>/i)?.[0];
             if (!lead) throw new Error(`Missing visible summary for ${path}`);
             body = lead;
