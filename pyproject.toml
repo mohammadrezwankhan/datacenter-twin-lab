@@ -44,6 +44,7 @@ dev = [
   "hypothesis==6.177.1",
   "scipy-stubs==1.18.1.1",
   "matplotlib==3.11.2",
+  "pillow>=13.1.0",
 ]
 
 [tool.ruff]
