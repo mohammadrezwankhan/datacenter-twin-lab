@@ -438,21 +438,12 @@ class Gate:
                 )
             audits.append((f"pip-requirements-{index}", manifest, requirement.parent))
         self.coverage["static_editable_expansions"] = editable_expansions
-        # Time-boxed owner-approved ignore for unpatched upstream pillow<=13.0.0
-        # (PIL.ImageMath unused; fails closed after 2027-03-31).
-        pip_audit_ignores = (
-            ["--ignore-vuln", "GHSA-rr9w-vmjp-9cg9"]
-            if datetime.datetime.now(datetime.UTC).date()
-            <= datetime.date(2027, 3, 31)
-            else []
-        )
         for name, requirement, directory in audits:
             self.run(
                 name,
                 [
                     str(self.tools / "venv/bin/pip-audit"),
                     "--strict",
-                    *pip_audit_ignores,
                     "--progress-spinner",
                     "off",
                     "--format",
